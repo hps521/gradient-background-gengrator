@@ -5,7 +5,11 @@ A powerful Next.js application for creating stunning SVG gradient backgrounds wi
 ## Features
 
 - **Real-time Preview**: See your gradient backgrounds update instantly as you modify colors
-- **Custom Color Palettes**: Add up to 8 colors to create unique gradients
+- **Color Wheel Picker**: Intuitive color wheel interface for selecting colors
+- **Two Selection Modes**:
+  - **Free Selection**: Choose two colors independently on the color wheel
+  - **Recommended Selection**: Select one color and get professional color recommendations based on color theory
+- **Color Theory Recommendations**: Get complementary, analogous, triadic, split-complementary, and tetradic color combinations
 - **Preset Templates**: Choose from professionally designed color combinations
 - **API Integration**: Generate gradients programmatically via REST API
 - **SVG Export**: Download your creations as high-quality SVG files
@@ -20,6 +24,7 @@ Read the documentation at https://opennext.js.org/cloudflare.
 Run the Next.js development server:
 
 ```bash
+npm install
 npm run dev
 # or similar package manager command
 ```
@@ -27,6 +32,26 @@ npm run dev
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+
+## Testing
+
+The project includes comprehensive tests for color conversion and recommendation algorithms. To verify functionality, you can:
+
+1. Run the development server and manually test the color picker
+2. Inspect the test file at `src/lib/utils.test.ts` which contains test cases for:
+   - RGB ↔ HEX ↔ HSL color conversions
+   - Color recommendation algorithms
+   - Complementary, analogous, triadic, split-complementary, tetradic color combinations
+
+## Color Recommendation Algorithm
+
+The color recommendation system uses well-established color theory principles:
+
+1. **Complementary Colors**: Colors that are opposite each other on the color wheel (180° apart)
+2. **Analogous Colors**: Colors that are next to each other on the color wheel (±30°)
+3. **Triadic Colors**: Three colors equally spaced around the color wheel (120° apart)
+4. **Split-Complementary Colors**: A variation of complementary using the two colors adjacent to the complement (±150° and ±210°)
+5. **Tetradic Colors**: Four colors arranged in two complementary pairs (90° apart)
 
 ## Preview
 
